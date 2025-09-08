@@ -1,12 +1,11 @@
----
 name: Lint
 
 on:
-  pull_request:
+  pull_request: null
 
 jobs:
   lint:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
 
     permissions:
       contents: read
@@ -22,7 +21,8 @@ jobs:
           fetch-depth: 0
 
       - name: Load super-linter configuration
-        run: grep -v '^#' .github/super-linter.env | grep -v 'FIX_' >> "$GITHUB_ENV"
+        run: grep -v '^#' .github/super-linter.env | grep -v 'FIX_' >> 
+          "$GITHUB_ENV"
 
       - name: Super-linter
         uses: super-linter/super-linter@12150456a73e248bdc94d0794898f94e23127c88 # v7.4.0

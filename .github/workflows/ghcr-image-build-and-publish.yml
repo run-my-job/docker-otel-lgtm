@@ -5,13 +5,7 @@ name: Container Image Build
 # separate terms of service, privacy policy, and support
 # documentation.
 
-on:
-  push:
-    branches: ["main"]
-    # Publish semver tags as releases.
-    tags: ["v*.*.*"]
-  pull_request:
-    branches: ["main"]
+on: push
 
 env:
   # Use docker.io for Docker Hub if empty
@@ -21,7 +15,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     permissions:
       contents: read
       packages: write
